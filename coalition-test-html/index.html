@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tech.Care - Patient Dashboard (Jessica Taylor)</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="logo">Tech.Care</div>
+      </header>
+
+      <h3 class="section-title">Patients</h3>
+      <ul class="patient-list" id="patientList">
+        <li>Emily Williams <span class="meta">Female, 18</span></li>
+        <li>Ryan Johnson <span class="meta">Male, 45</span></li>
+        <li>Brandon Mitchell <span class="meta">Male, 36</span></li>
+        <li class="active" id="selectedPatient">Jessica Taylor <span class="meta">Female, 28</span></li>
+        <li>Samantha Johnson <span class="meta">Female, 56</span></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="breadcrumbs">2024 FED API Skills Test › HealthCare Dashboard</div>
+        <div class="user">Dr. Jose Simmons</div>
+      </div>
+
+      <section class="content">
+        <div class="diagnosis">
+          <h2>Diagnosis History</h2>
+          <div class="card chart-card">
+            <div class="chart-header">
+              <strong>Blood Pressure</strong>
+              <select id="timeRange" aria-label="Time range">
+                <option>Last 6 months</option>
+                <option>Last 12 months</option>
+              </select>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="bpChart"></canvas>
+            </div>
+
+            <div class="bp-summary" id="bpSummary">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric card" id="respMetric">
+              <div class="icon">🫁</div>
+              <div class="metric-title">Respiratory Rate</div>
+              <div class="metric-value" id="respValue">--</div>
+              <div class="metric-level" id="respLevel">--</div>
+            </div>
+
+            <div class="metric card" id="tempMetric">
+              <div class="icon">🌡️</div>
+              <div class="metric-title">Temperature</div>
+              <div class="metric-value" id="tempValue">--</div>
+              <div class="metric-level" id="tempLevel">--</div>
+            </div>
+
+            <div class="metric card" id="hrMetric">
+              <div class="icon">❤️</div>
+              <div class="metric-title">Heart Rate</div>
+              <div class="metric-value" id="hrValue">--</div>
+              <div class="metric-level" id="hrLevel">--</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile card" id="profileCard">
+          <div class="avatar">
+            <img id="profilePic" src="" alt="Jessica Taylor" />
+          </div>
+          <h3 id="patientName">Jessica Taylor</h3>
+
+          <ul class="profile-info" id="profileInfo">
+          </ul>
+
+          <button id="showAllBtn" class="btn">Show All Information</button>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>

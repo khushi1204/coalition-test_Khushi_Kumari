@@ -1,0 +1,77 @@
+:root{
+  --bg:#f5f7f8;
+  --card:#ffffff;
+  --muted:#7b8b97;
+  --accent:#00e0c8;
+  --primary:#0f2b39;
+  --light:#eef6f7;
+  --radius:12px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--primary);
+  font-size:14px;
+  line-height:1.3;
+}
+
+.app{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  background:#fff;
+  padding:20px;
+  border-right:1px solid #e6eaec;
+}
+.brand{font-weight:700;font-size:20px;color:#0b5b64;margin-bottom:10px}
+.section-title{margin:18px 0 8px;color:var(--muted);font-weight:600}
+.patient-list{list-style:none;padding:0;margin:0}
+.patient-list li{
+  padding:10px 12px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;color:#29434a;font-weight:600;
+}
+.patient-list li .meta{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+.patient-list li.active{background: #e7fdf8;border-left:4px solid #aef3de}
+
+/* Main */
+.main{flex:1;padding:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.content{display:flex;gap:20px}
+
+/* Diagnosis / Chart area */
+.diagnosis{flex:2}
+.card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 2px 8px rgba(20,30,35,0.04);border:1px solid #eef2f3}
+.chart-card{padding:16px}
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.chart-wrap{height:320px;}
+
+/* bp summary */
+.bp-summary{display:flex;gap:18px;margin-top:12px}
+.bp-summary .bp-box{background:#fbfbff;padding:10px;border-radius:8px;min-width:120px;text-align:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.02)}
+
+/* metrics row */
+.metrics-row{display:flex;gap:14px;margin-top:16px}
+.metric{flex:1;padding:14px;border-radius:12px;text-align:left;background:linear-gradient(180deg,#ffffff,#fff);border:1px solid rgba(0,0,0,0.03)}
+.metric .icon{font-size:28px;margin-bottom:8px}
+.metric-title{font-weight:600;color:var(--muted);font-size:13px}
+.metric-value{font-size:22px;font-weight:700;margin-top:6px}
+.metric-level{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* profile */
+.profile{width:300px;display:flex;flex-direction:column;align-items:center;padding:22px;gap:12px}
+.avatar{width:120px;height:120px;border-radius:999px;overflow:hidden;border:6px solid #fff;box-shadow:0 4px 14px rgba(16,20,24,0.06)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-info{list-style:none;padding:0;margin:0;width:100%}
+.profile-info li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #f0f4f5;color:var(--muted);font-size:13px}
+.profile-info li strong{flex:0 0 110px;color:#26383c;font-weight:600}
+.btn{background:var(--accent);border:none;color:#003735;padding:10px 14px;border-radius:24px;font-weight:700;cursor:pointer;margin-top:10px}
+
+/* responsive */
+@media (max-width:980px){
+  .content{flex-direction:column}
+  .profile{width:100%}
+  .sidebar{display:none}
+}
